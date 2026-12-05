@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Promotional Video & Production Blueprint | Bitew Studio Lab</title>
+  <title>Promotional Video &amp; Production Blueprint | Bitew Studio Lab</title>
 
   <!-- External Stylesheets & Fonts -->
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
@@ -15,39 +17,86 @@
     :root {
       --primary-color: #9333ea;
       --primary-dark: #7e22ce;
+      --font-heading: "Poppins", "Inter", sans-serif;
       --card-bg: #ffffff;
       --card-border: #e2e8f0;
-      --text-main: #1f2937;
+      --text-main: #0f172a;
       --text-muted: #64748b;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
 
     body {
-      font-family: "Poppins", sans-serif;
-      font-size: 15px;
-      line-height: 1.65;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 17.5px;
+      line-height: 1.75;
       color: var(--text-main);
       background-color: #f8fafc;
       margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Fixed Sticky Navigation */
+    /* Sticky Navigation Bar (Matches Audio, Sequence & The Interview) */
     .top-nav {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: #ffffff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 10px rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid var(--card-border);
     }
-    .top-nav a {
+    .top-nav .nav-container {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+    }
+    .brand-tag {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag small {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .nav-links a {
       font-weight: 500;
-      font-size: 0.9rem;
-      letter-spacing: 0.3px;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
       color: #334155;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .top-nav a:hover {
+    .nav-links a:hover {
       background-color: #f1f5f9;
       color: var(--primary-color);
     }
@@ -60,15 +109,16 @@
       text-align: center;
     }
     .hero-title {
-      font-size: 2.8rem;
-      font-weight: 700;
+      font-family: var(--font-heading);
+      font-size: 2.9rem;
+      font-weight: 800;
       letter-spacing: -0.5px;
       margin: 0 0 16px;
     }
     .hero-lead {
       max-width: 840px;
       margin: 0 auto 24px;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       line-height: 1.65;
       color: #e9d5ff;
     }
@@ -83,17 +133,23 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
       overflow: hidden;
     }
+    .content-section p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
 
     .section-heading {
-      font-size: 1.8rem;
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
       font-weight: 700;
       color: #0f172a;
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       border-bottom: 2px solid #e2e8f0;
       padding-bottom: 10px;
     }
     .sub-heading {
-      font-size: 1.3rem;
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
       font-weight: 600;
       color: #1e293b;
       margin: 28px 0 12px;
@@ -102,13 +158,15 @@
     /* Grid Formats */
     .grid-4 {
       display: grid;
+      align-items: stretch;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
       margin: 24px 0;
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      align-items: stretch;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 24px;
       margin: 24px 0;
     }
@@ -129,10 +187,11 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
     }
     .card-badge {
+      font-family: var(--font-heading);
       background: #f8fafc;
-      padding: 12px 18px;
-      font-weight: 600;
-      font-size: 1.05rem;
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: 1.1rem;
       color: #0f172a;
       border-bottom: 1px solid #e2e8f0;
       display: flex;
@@ -145,10 +204,23 @@
       display: flex;
       flex-direction: column;
     }
+    .card-body p {
+      font-size: 1rem;
+      line-height: 1.68;
+    }
     .card-footer {
       margin-top: auto;
       padding-top: 14px;
       border-top: 1px solid #f1f5f9;
+    }
+
+    /* Buttons */
+    .w3-button {
+      font-size: 1.02rem !important;
+    }
+    .w3-button.w3-padding-large {
+      font-size: 1.08rem !important;
+      padding: 12px 24px !important;
     }
 
     /* Clean Lists */
@@ -158,7 +230,8 @@
     }
     .clean-list li {
       margin-bottom: 8px;
-      font-size: 0.92rem;
+      font-size: 1.02rem;
+      line-height: 1.7;
       color: #334155;
     }
 
@@ -169,6 +242,8 @@
       border-radius: 0 8px 8px 0;
       padding: 20px 24px;
       margin: 20px 0;
+      font-size: 1.05rem;
+      line-height: 1.75;
       font-style: italic;
       color: #4c1d95;
     }
@@ -184,20 +259,22 @@
       border: 1px solid #e2e8f0;
       transition: opacity 0.2s;
     }
-    .diagram-img:hover { opacity: 0.92; }
+    .diagram-img:hover {
+      opacity: 0.92;
+    }
 
     /* Video Pills */
     .video-pill {
       display: inline-flex;
       align-items: center;
-      padding: 6px 14px;
+      padding: 8px 16px;
       background: #f1f5f9;
       color: #1e293b;
       border-radius: 20px;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.98rem;
       font-weight: 500;
-      margin: 4px 6px 6px 0;
+      margin: 6px 6px 6px 0;
       transition: background 0.2s, color 0.2s;
     }
     .video-pill:hover {
@@ -205,7 +282,7 @@
       color: #ffffff;
     }
 
-    /* FORCED MODAL OVERLAY STACKING (Places popup in front of sticky header) */
+    /* FORCED MODAL OVERLAY STACKING */
     .w3-modal {
       z-index: 9999 !important;
       padding-top: 20px !important;
@@ -225,7 +302,7 @@
       width: 100%;
       height: 100%;
       overflow: auto;
-      background-color: rgba(0,0,0,0.88);
+      background-color: rgba(0, 0, 0, 0.88);
     }
     #imageModal img {
       margin: auto;
@@ -233,7 +310,7 @@
       max-width: 90%;
       max-height: 80vh;
       border-radius: 6px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
     }
     #caption {
       margin: 14px auto;
@@ -244,37 +321,44 @@
       max-width: 80%;
     }
 
-    /* MOBILE-SPECIFIC OVERRIDES (Screens <= 600px) */
+    /* MOBILE-SPECIFIC OVERRIDES (Matches Audio, Sequence & The Interview) */
     @media (max-width: 600px) {
-      .content-section { 
-        padding: 20px 14px; 
+      .content-section {
+        padding: 20px 14px;
       }
-      .hero-title { 
-        font-size: 2.1rem; 
+      .hero-title {
+        font-size: 2.1rem;
+      }
+      .section-heading {
+        font-size: 1.45rem;
       }
       .hero-container {
         padding: 44px 16px 36px;
       }
 
-      /* Slim, single-line horizontal swipeable navigation */
+      /* Wrapped two-row mobile header */
       .top-nav {
-        padding: 2px 0 !important;
+        padding: 6px 0 !important;
+        width: 100%;
       }
-      .top-nav .w3-bar {
+      .top-nav .nav-container {
+        padding: 4px 12px !important;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        width: 100%;
+      }
+      .top-nav .nav-links {
         display: flex !important;
-        overflow-x: auto !important;
-        white-space: nowrap !important;
-        flex-wrap: nowrap !important;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        flex-wrap: wrap !important;
+        white-space: normal !important;
+        overflow-x: visible !important;
+        gap: 2px 6px;
+        width: 100%;
       }
-      .top-nav .w3-bar::-webkit-scrollbar {
-        display: none;
-      }
-      .top-nav a.w3-bar-item {
-        font-size: 0.8rem !important;
-        padding: 8px 12px !important;
-        flex-shrink: 0;
+      .top-nav .nav-links a {
+        font-size: 0.88rem !important;
+        padding: 5px 8px !important;
       }
 
       /* Centered, properly scaled modal card on mobile */
@@ -301,20 +385,24 @@
       }
     }
   </style>
-  
 </head>
 <body>
 
   <!-- Sticky Top Navigation Bar -->
   <header class="top-nav">
-    <div class="w3-content w3-bar w3-padding-small" style="max-width:1300px;">
-      <a href="#header" class="w3-bar-item w3-button">Home</a>
-      <a href="#steps" class="w3-bar-item w3-button">8 Steps</a>
-      <a href="#preproduction" class="w3-bar-item w3-button">Style &amp; Tone</a>
-      <a href="#scripting" class="w3-bar-item w3-button">Script &amp; Storyboard</a>
-      <a href="#news-segments" class="w3-bar-item w3-button">News Segments</a>
-      <a href="#digital-specs" class="w3-bar-item w3-button">Video Tech Specs</a>
-     <!-- <a href="#contact" class="w3-bar-item w3-button">Contact</a> -->
+    <div class="nav-container">
+      <a href="#header" class="brand-tag">
+        <i class="fa fa-film w3-text-purple"></i>
+        <span>Bitew Studio Lab <small>(BSL)</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#header">Home</a>
+        <a href="#steps">8 Steps</a>
+        <a href="#preproduction">Style &amp; Tone</a>
+        <a href="#scripting">Script &amp; Storyboard</a>
+        <a href="#news-segments">News Segments</a>
+        <a href="#digital-specs">Video Tech Specs</a>
+      </nav>
     </div>
   </header>
 
@@ -323,10 +411,10 @@
     <div class="w3-content" style="max-width:960px;">
       <h1 class="hero-title">Promotional Video Production</h1>
       <p class="hero-lead">
-        Have you ever wanted to create a promotional video? Video content can be used across social media ads, landing pages, email marketing, and television. 
+        Have you ever wanted to create a promotional video? Video content can be used across social media ads, landing pages, email marketing, and television.
         Whether writing million-dollar national spots or nimble, scrappy SaaS explainer videos, this proven 8-step framework takes your concept from initial idea to broadcast-ready master.
       </p>
-      <button class="w3-button w3-purple w3-round-large w3-padding-large" 
+      <button class="w3-button w3-purple w3-round-large w3-padding-large"
               onclick="document.getElementById('aboutModal').style.display='block'">
         About Bitew Studio Lab
       </button>
@@ -355,7 +443,7 @@
               <li>Generating web traffic</li>
               <li>Customer engagement &amp; education</li>
             </ul>
-            <p class="w3-small w3-text-grey"><em>Rule: If you have multiple goals, create multiple focused videos rather than confusing the audience with one overcrowded script.</em></p>
+            <p class="w3-text-grey" style="font-size:0.96rem; line-height:1.65;"><em>Rule: If you have multiple goals, create multiple focused videos rather than confusing the audience with one overcrowded script.</em></p>
           </div>
         </article>
 
@@ -378,9 +466,9 @@
           <div class="card-badge"><span>Step 3: Set Tone</span><i class="fa fa-sliders w3-text-amber"></i></div>
           <div class="card-body">
             <p><strong>Determine how viewers will feel:</strong></p>
-            <p class="w3-small">Tone reflects emotional attitude—dramatic, casual/conversational, urgent, humorous, quirky, or luxurious. Ensure tone harmonizes with your marketing direction.</p>
+            <p style="font-size:0.96rem; line-height:1.65;">Tone reflects emotional attitude—dramatic, casual/conversational, urgent, humorous, quirky, or luxurious. Ensure tone harmonizes with your marketing direction.</p>
             <div class="card-footer">
-              <a href="#preproduction" class="w3-button w3-block w3-light-grey w3-hover-purple w3-round w3-small">View Commercial Examples</a>
+              <a href="#preproduction" class="w3-button w3-block w3-light-grey w3-hover-purple w3-round">View Commercial Examples</a>
             </div>
           </div>
         </article>
@@ -395,7 +483,7 @@
               <li><strong>60s:</strong> Cable TV standard, homepage hero explainers.</li>
               <li><strong>90s – 2m+:</strong> Emotional documentary &amp; narrative arcs.</li>
             </ul>
-            <p class="w3-small w3-text-grey"><em>Your concept should only be as big as the time it has to unfold.</em></p>
+            <p class="w3-text-grey" style="font-size:0.96rem; line-height:1.65;"><em>Your concept should only be as big as the time it has to unfold.</em></p>
           </div>
         </article>
 
@@ -418,9 +506,9 @@
           <div class="card-badge"><span>Step 6: Outline the Idea</span><i class="fa fa-file-text-o w3-text-green"></i></div>
           <div class="card-body">
             <p><strong>High-level concept summary:</strong></p>
-            <p class="w3-small">Write a single foundational paragraph summarizing the core theme before scripting. Detail scenes, characters, props, audio, and the final Call to Action (CTA).</p>
+            <p style="font-size:0.96rem; line-height:1.65;">Write a single foundational paragraph summarizing the core theme before scripting. Detail scenes, characters, props, audio, and the final Call to Action (CTA).</p>
             <div class="card-footer">
-              <a href="#scripting" class="w3-button w3-block w3-light-grey w3-hover-purple w3-round w3-small">Read Sample Spec Script</a>
+              <a href="#scripting" class="w3-button w3-block w3-light-grey w3-hover-purple w3-round">Read Sample Spec Script</a>
             </div>
           </div>
         </article>
@@ -444,7 +532,7 @@
           <div class="card-badge"><span>Step 8: Storyboard</span><i class="fa fa-th-large w3-text-orange"></i></div>
           <div class="card-body">
             <p><strong>Visualizing frame by frame:</strong></p>
-            <p class="w3-small">Collaborate with an illustrator or director to sketch frames alongside script descriptions. Ensures the film crew, talent, and editors understand the shot composition before cameras roll.</p>
+            <p style="font-size:0.96rem; line-height:1.65;">Collaborate with an illustrator or director to sketch frames alongside script descriptions. Ensures the film crew, talent, and editors understand the shot composition before cameras roll.</p>
           </div>
         </article>
       </div>
@@ -500,15 +588,15 @@
     <section id="scripting" class="content-section">
       <h2 class="section-heading">Step 6 &amp; 7 Case Study: The Spec Script Outline</h2>
       <p>
-        Before formatting a multi-column shoot script, write out a high-level summary that encapsulates the emotional spine of the story. 
+        Before formatting a multi-column shoot script, write out a high-level summary that encapsulates the emotional spine of the story.
         Here is the original concept write-up for the running app <strong>RunKeeper</strong> under the theme <em>"Running Ties Us Together"</em>:
       </p>
 
       <div class="spec-script-box">
-        "From the beginning of time to the last New York Marathon, running has always been a part of who we are. 
-        While many see running as 'just a hobby,' we at Runkeeper know it’s so much more than that: it’s an insatiable urge, 
-        a primordial desire, an indescribable drive. Running is and always has been necessary to life itself. 
-        Across the world, through the depths of the deepest forests, to the highest mountain peaks, and through the dustiest of trails, 
+        "From the beginning of time to the last New York Marathon, running has always been a part of who we are.
+        While many see running as 'just a hobby,' we at Runkeeper know it’s so much more than that: it’s an insatiable urge,
+        a primordial desire, an indescribable drive. Running is and always has been necessary to life itself.
+        Across the world, through the depths of the deepest forests, to the highest mountain peaks, and through the dustiest of trails,
         running runs through our veins. And like our DNA itself, running is what ties us together, from ancient beast to modern man."
       </div>
 
@@ -582,7 +670,7 @@
         Digital video is a sequence of individual still photographs (frames) displayed in rapid succession to create the illusion of smooth motion.
       </p>
 
-      <div class="grid-2">
+      <div class="grid-2" style="align-items: center;">
         <div>
           <h3 class="sub-heading" style="margin-top:0;">Core Terminology</h3>
           <ul class="clean-list">
@@ -601,28 +689,12 @@
         </div>
 
         <div>
-          <img src="https://images.pexels.com/photos/599708/pexels-photo-599708.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+          <img src="https://images.pexels.com/photos/599708/pexels-photo-599708.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
                alt="Digital Video Camera Rig" class="diagram-img" onclick="openLightbox(this)">
           <p class="w3-center w3-small w3-text-grey">Professional digital video sensor and studio camera rig.</p>
         </div>
       </div>
     </section>
-
-    <!-- SECTION 6: CONTACT -->
-   <!-- <section id="contact" class="content-section w3-center">
-      <h2 class="section-heading" style="border-bottom:none;">Have Questions About Video Production?</h2>
-      <p class="w3-text-grey" style="max-width:600px; margin: 0 auto 20px;">
-        Feel free to reach out to us! We are here to discuss your ideas, promotional campaigns, and technical video workflows.
-      </p>
-
-      <div style="margin: 20px 0;">
-
-      <!--   <p><i class="fa fa-phone fa-fw w3-large w3-margin-right"></i> +1(650) 229-8641</p> -->
-
-     <!--   <a href="#" target="_blank" class="w3-button w3-purple w3-round w3-padding-large">
-          <i class="fa fa-envelope w3-margin-right"></i>Send Message </a>
-      </div>
-    </section> -->
 
   </main>
 
@@ -654,8 +726,8 @@
   <!-- Footer -->
   <footer class="w3-container w3-padding-32 w3-dark-grey w3-center">
     <a href="#header" class="w3-button w3-black w3-round w3-margin-bottom">
-
-      <i class="fa fa-arrow-up w3-margin-right"></i>To the Top </a>
+      <i class="fa fa-arrow-up w3-margin-right"></i>To the Top
+    </a>
 
    <!--  <p style="margin: 8px 0;">&copy; 2026 Bitew Studio Lab (BSL). All rights reserved.</p>
     <div style="font-size:0.85rem; color:#94a3b8; margin-top:8px;">
@@ -682,6 +754,14 @@
     function closeLightbox() {
       document.getElementById('imageModal').style.display = 'none';
     }
+
+    // Close About modal when clicking outside dialog
+    window.onclick = function(event) {
+      const aboutModal = document.getElementById('aboutModal');
+      if (event.target === aboutModal) {
+        aboutModal.style.display = 'none';
+      }
+    };
 
     // Cut, Copy, Paste & Right Click Protection
     $(document).ready(function() {
